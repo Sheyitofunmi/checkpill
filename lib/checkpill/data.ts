@@ -1,3 +1,6 @@
+import { z } from "zod";
+
+import dataset from "@/data/checkpill-dataset.json";
 import { en } from "@/lib/i18n/en";
 
 export const stageIds = [
@@ -19,128 +22,68 @@ export function stageLabel(stage: StageId): string {
   return en.stage[stage].label;
 }
 
-type Source = { label: string; url: string };
-
 /** Plain-language note taken from one named public source. Shown only with its source. */
-type StageNote = { summary: string; source: Source };
+const noteSchema = z.object({
+  summary: z.string().min(1),
+  source: z.object({ label: z.string().min(1), url: z.url() }),
+});
 
-export type Item = {
-  slug: string;
-  name: string;
+const ingredientSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  name: z.string().min(1),
   /** Other names people type, lower case. */
-  aliases: string[];
-  kind: string;
-  /** Short line for the example cards on the home page. */
-  example: string;
+  aliases: z.array(z.string().min(1)),
+  kind: z.string().min(1),
   /** False until the clinical advisor signs the entry off. No colour band shows before that. */
-  clinicianReviewed: boolean;
-  notes: Partial<Record<StageId, StageNote>>;
-};
+  clinician_reviewed: z.boolean(),
+  reviewed_by: z.string().nullable(),
+  reviewed_at: z.string().nullable(),
+  notes: z.partialRecord(z.enum(stageIds), noteSchema),
+});
 
-const lactmed: Source = {
-  label: "NIH LactMed, Drugs and Lactation Database",
-  url: "https://www.ncbi.nlm.nih.gov/books/NBK501922/",
-};
+/** A branded product sold in one country, mapped to the ingredients it contains. */
+const productSchema = z.object({
+  brand: z.string().min(1),
+  country: z.string().length(2),
+  ingredient_ids: z.array(z.string()).min(1),
+  strength: z.string().optional(),
+  manufacturer: z.string().optional(),
+  form: z.string().optional(),
+  registration_number: z.string().optional(),
+});
 
-const fdaNsaid: Source = {
-  label: "FDA Drug Safety Communication on NSAIDs in pregnancy, October 2020",
-  url: "https://www.fda.gov/drugs/drug-safety-and-availability/fda-recommends-avoiding-use-nsaids-pregnancy-20-weeks-or-later-because-they-can-result-low-amniotic",
-};
+const datasetSchema = z.object({
+  version: z.string(),
+  ingredients: z.array(ingredientSchema),
+  products: z.array(productSchema),
+});
 
-const cdcFolic: Source = {
-  label: "US CDC, About Folic Acid",
-  url: "https://www.cdc.gov/folic-acid/about/index.html",
-};
+// The open dataset lives in data/checkpill-dataset.json. A bad edit fails the build here, not in front of a user.
+const parsed = datasetSchema.parse(dataset);
 
-const nsaidNote: StageNote = {
-  summary:
-    "The US FDA advises avoiding NSAIDs such as ibuprofen from about 20 weeks of pregnancy unless a health professional recommends them, because of a rare risk to the baby's kidneys and low amniotic fluid. From about 30 weeks they can also affect a blood vessel in the baby's heart.",
-  source: fdaNsaid,
-};
+export type Item = z.infer<typeof ingredientSchema>;
 
-/** Demo set for the first prototype. None of these entries has been clinically reviewed yet. */
-export const items: Item[] = [
-  {
-    slug: "ibuprofen",
-    name: "Ibuprofen",
-    aliases: ["ibuprofen", "brufen", "advil", "nurofen"],
-    kind: "Painkiller · NSAID",
-    example: "Ibuprofen in trimester 3",
-    clinicianReviewed: false,
-    notes: {
-      trimester_2: nsaidNote,
-      trimester_3: nsaidNote,
-      breastfeeding: {
-        summary:
-          "LactMed describes ibuprofen as a preferred painkiller for nursing mothers, because very little of it passes into breast milk and it clears from the body quickly.",
-        source: lactmed,
-      },
-    },
-  },
-  {
-    slug: "paracetamol",
-    name: "Paracetamol",
-    aliases: ["paracetamol", "acetaminophen", "panadol", "pcm"],
-    kind: "Painkiller · fever medicine",
-    example: "Paracetamol while breastfeeding",
-    clinicianReviewed: false,
-    notes: {
-      breastfeeding: {
-        summary:
-          "LactMed describes paracetamol (acetaminophen) as a good choice for pain and fever in nursing mothers. The amount in breast milk is much less than the doses usually given to babies.",
-        source: lactmed,
-      },
-    },
-  },
-  {
-    slug: "amoxicillin",
-    name: "Amoxicillin",
-    aliases: ["amoxicillin", "amoxil", "amoxycillin"],
-    kind: "Antibiotic · penicillin",
-    example: "Amoxicillin while breastfeeding",
-    clinicianReviewed: false,
-    notes: {
-      breastfeeding: {
-        summary:
-          "LactMed says amoxicillin reaches breast milk in low levels that are not expected to harm a breastfed baby. Now and then a rash, diarrhoea or thrush has been reported in the baby.",
-        source: lactmed,
-      },
-    },
-  },
-  {
-    slug: "folic-acid",
-    name: "Folic acid",
-    aliases: ["folic acid", "folate", "folic"],
-    kind: "Supplement · B vitamin",
-    example: "Folic acid in trimester 1",
-    clinicianReviewed: false,
-    notes: {
-      trimester_1: {
-        summary:
-          "The US CDC recommends folic acid before pregnancy and in early pregnancy, because it helps prevent serious birth defects of the baby's brain and spine.",
-        source: cdcFolic,
-      },
-    },
-  },
-  {
-    slug: "retinol",
-    name: "Retinol",
-    aliases: ["retinol", "retinol cream", "vitamin a cream", "retinoid"],
-    kind: "Skincare · vitamin A",
-    example: "A retinol face cream",
-    clinicianReviewed: false,
-    notes: {},
-  },
+export const items: Item[] = parsed.ingredients;
+
+/** Short line for the example cards on the home page, with the stage each one opens on. */
+export const examples: { id: string; text: string; stage: StageId }[] = [
+  { id: "ibuprofen", text: "Ibuprofen in trimester 3", stage: "trimester_3" },
+  { id: "paracetamol", text: "Paracetamol while breastfeeding", stage: "breastfeeding" },
+  { id: "amoxicillin", text: "Amoxicillin while breastfeeding", stage: "breastfeeding" },
+  { id: "folic-acid", text: "Folic acid in trimester 1", stage: "trimester_1" },
+  { id: "retinol", text: "A retinol face cream", stage: "trimester_1" },
 ];
 
 export function findItem(query: string): Item | undefined {
   const text = query.trim().toLowerCase();
   if (!text) return undefined;
+  const product = parsed.products.find((entry) => text.includes(entry.brand.toLowerCase()));
+  if (product) return getItem(product.ingredient_ids[0] ?? "");
   return items.find(
-    (item) => item.slug === text || item.aliases.some((alias) => alias === text || text.includes(alias)),
+    (item) => item.id === text || item.aliases.some((alias) => alias === text || text.includes(alias)),
   );
 }
 
-export function getItem(slug: string): Item | undefined {
-  return items.find((item) => item.slug === slug);
+export function getItem(id: string): Item | undefined {
+  return items.find((item) => item.id === id);
 }

@@ -5,17 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { en } from "@/lib/i18n/en";
-import { findItem, items, stageIds, type StageId } from "@/lib/checkpill/data";
+import { examples, findItem, getItem, items, stageIds, type StageId } from "@/lib/checkpill/data";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
-
-const exampleStages: Record<string, StageId> = {
-  ibuprofen: "trimester_3",
-  paracetamol: "breastfeeding",
-  amoxicillin: "breastfeeding",
-  "folic-acid": "trimester_1",
-  retinol: "trimester_1",
-};
 
 const exampleStyles = [
   "bg-primary text-primary-foreground",
@@ -37,7 +29,7 @@ export function Checker() {
       setMissing(true);
       return;
     }
-    router.push(`/check/${item.slug}?stage=${stage}`);
+    router.push(`/check/${item.id}?stage=${stage}`);
   }
 
   return (
@@ -88,7 +80,7 @@ export function Checker() {
           />
           <datalist id="medicine-list">
             {items.map((item) => (
-              <option key={item.slug} value={item.name} />
+              <option key={item.id} value={item.name} />
             ))}
           </datalist>
           <button
@@ -113,14 +105,16 @@ export function Checker() {
           {en.examples.title}
         </h2>
         <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          {items.map((item, index) => (
-            <li key={item.slug}>
+          {examples.map((example, index) => (
+            <li key={example.id}>
               <Link
-                href={`/check/${item.slug}?stage=${exampleStages[item.slug] ?? stage}`}
+                href={`/check/${example.id}?stage=${example.stage}`}
                 className={`flex h-32 flex-col justify-between rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 ${exampleStyles[index % exampleStyles.length]} ${focusRing}`}
               >
-                <span className="text-xs font-semibold tracking-wide uppercase">{item.kind.split(" · ")[0]}</span>
-                <span className="font-heading text-lg leading-tight font-extrabold">{item.example}</span>
+                <span className="text-xs font-semibold tracking-wide uppercase">
+                  {getItem(example.id)?.kind.split(" · ")[0]}
+                </span>
+                <span className="font-heading text-lg leading-tight font-extrabold">{example.text}</span>
               </Link>
             </li>
           ))}

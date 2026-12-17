@@ -2,7 +2,9 @@
 
 Check a medicine before you take it. Pick who is taking it (Adult, Child, Breastfeeding, Trimester 1, 2 or 3), type a medicine, and see what is inside and what official public sources say for that stage.
 
-This is the first prototype (Layer 1): two screens and five demo items held in `lib/checkpill/data.ts`.
+This is the first prototype (Layer 1): two screens on a small open dataset. Live at https://checkpill.vercel.app
+
+The dataset, its review rules and how to contribute are in [`data/`](data/README.md).
 
 ## Safety rules the code follows
 
@@ -20,7 +22,8 @@ pnpm dev
 
 ## Where things are
 
-- `lib/checkpill/data.ts`: the items, stages and source notes.
+- `data/checkpill-dataset.json`: the open dataset. `data/README.md` explains it.
+- `lib/checkpill/data.ts`: loads the dataset and checks its shape on every build.
 - `lib/i18n/en.ts`: all interface text, ready for more languages.
 - `components/checkpill/`: logo, capsule illustration, checker and clarity question.
 - `app/page.tsx` and `app/check/[slug]/page.tsx`: the two screens.

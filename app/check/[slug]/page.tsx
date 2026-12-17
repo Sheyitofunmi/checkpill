@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: PageProps<"/check/[slug]">): 
   const { slug } = await params;
   const item = getItem(slug);
   if (!item) return { title: "Not found" };
-  return createMetadata({ title: item.name, path: `/check/${item.slug}` });
+  return createMetadata({ title: item.name, path: `/check/${item.id}` });
 }
 
 export default async function CheckPage({ params, searchParams }: PageProps<"/check/[slug]">) {
@@ -102,7 +102,7 @@ export default async function CheckPage({ params, searchParams }: PageProps<"/ch
             {stageIds.map((id) => (
               <li key={id}>
                 <Link
-                  href={`/check/${item.slug}?stage=${id}`}
+                  href={`/check/${item.id}?stage=${id}`}
                   aria-current={id === stage ? "page" : undefined}
                   className={`flex h-15 flex-col items-center justify-center rounded-xl bg-review-stripes px-1 text-center outline-ring aria-[current=page]:border-2 aria-[current=page]:border-primary ${focusRing}`}
                 >
