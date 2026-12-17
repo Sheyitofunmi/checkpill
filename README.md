@@ -39,7 +39,7 @@ Code: MIT (`LICENSE`). Dataset in `data/`: CC BY 4.0 (`data/LICENSE.md`).
 
 CheckPill is also an open agentic website. The "Ask CheckPill" section runs a small agent network in the visitor's browser, with the AI provider and key the visitor picks. CheckPill pays for no AI calls and stores no messages.
 
-- `public/checkpill.hocon`: the agent network (CheckPill assistant + safety notes reader). Source of truth.
+- `public/checkpill.hocon`: the agent network (one CheckPill assistant with three read-only tools). Source of truth.
 - `public/checkpill.network.json`, `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/`, `bridge/agent-manifest.json`, `bridge/action-bridge.html`: built from the HOCON and manifest. Do not edit by hand.
 - `public/checkpill-reads.js`: the three read-only actions (find a medicine, read safety notes, read pack details). They call `app/api/agent/[action]`, which uses `lib/checkpill/site-actions.ts`.
 - `public/site-actions.js` and `public/bridge/bridge-actions.js`: share those reads with this page and with other agent sites.
