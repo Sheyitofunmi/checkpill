@@ -1,0 +1,194 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "./shadcn.css";
+
+/*
+  Theme
+  -----
+  1. Raw values live in :root (light) and the dark media query below.
+  2. @theme maps them to Tailwind classes: bg-primary, font-heading, px-gutter...
+  Change a value here and it changes everywhere. Do not hard-code values in components.
+*/
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-overlay: var(--overlay);
+  --color-primary-soft: var(--primary-soft);
+  --color-mint: var(--mint);
+  --color-hero-muted: var(--hero-muted);
+  --color-review: var(--review);
+  --color-review-alt: var(--review-alt);
+
+  /* Motion */
+  --animate-capsule-left: capsule-left 1.1s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-capsule-right: capsule-right 1.1s 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  --animate-logo-dot: logo-drop 0.9s 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both, logo-wobble 5s 1.6s ease-in-out infinite;
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  /* Fonts (loaded in app/layout.tsx) */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-bricolage), var(--font-geist-sans), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* Spacing: p-4 = 4 x the base unit. Named sizes below add px-gutter, py-section, h-header, max-w-page. */
+  --spacing: 0.25rem;
+  --spacing-gutter: 1.25rem;
+  --spacing-section: 5rem;
+  --spacing-header: 4rem;
+  --container-page: 72rem;
+
+  /* Radius: one base value, the scale follows it */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/*
+  CheckPill is light only for now: deep green, lime accent, warm paper.
+  
+*/
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+
+  --background: #f7f6f1;
+  --foreground: #10211d;
+  --card: #ffffff;
+  --card-foreground: #10211d;
+  --popover: #ffffff;
+  --popover-foreground: #10211d;
+  --primary: #0d3b36;
+  --primary-foreground: #f7f6f1;
+  --primary-soft: #164b45;
+  --secondary: #e4e9e2;
+  --secondary-foreground: #10211d;
+  --muted: #e4e9e2;
+  --muted-foreground: #3f4f4a;
+  --accent: #d8f25c;
+  --accent-foreground: #0d3b36;
+  --mint: #7fd1c0;
+  --hero-muted: #c9dad4;
+  --destructive: #a8322a;
+  --destructive-foreground: #f7f6f1;
+  --border: #dadfd9;
+  --input: #8a9a94;
+  --ring: #0d3b36;
+  --review: #dadfd9;
+  --review-alt: #e8ece6;
+  --overlay: rgb(16 33 29 / 50%);
+}
+
+/* Makes `dark:` classes follow the same rule: class "dark", or OS dark without class "light". */
+@custom-variant dark {
+  &:where(.dark, .dark *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(.light, .light *)) {
+      @slot;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight text-balance;
+  }
+}
+
+/* Striped surface for entries a clinician has not reviewed yet. */
+@utility bg-review-stripes {
+  background-image: repeating-linear-gradient(135deg, var(--review) 0 10px, var(--review-alt) 10px 20px);
+}
+
+@utility origin-box-center {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes capsule-left {
+  to {
+    transform: translate(-22px, 10px) rotate(-14deg);
+  }
+}
+@keyframes capsule-right {
+  to {
+    transform: translate(22px, -10px) rotate(-14deg);
+  }
+}
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes logo-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-140%) rotate(-200deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(12%) rotate(12deg);
+  }
+  80% {
+    transform: translateY(-6%) rotate(-6deg);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes logo-wobble {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-18deg);
+  }
+  94% {
+    transform: rotate(14deg);
+  }
+}
