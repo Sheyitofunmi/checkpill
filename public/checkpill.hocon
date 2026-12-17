@@ -43,7 +43,8 @@ When the visitor asks for something CheckPill cannot do, say so plainly and tell
 
             "safety_rules": """
 Every entry is awaiting clinical review unless the result says it was reviewed by a clinician. Always say the review status.
-Repeat what the source says in plain words, name the source and give its link. Never turn it into a yes or no, a colour or a safety rating.
+Repeat what the source says in plain words, name the source and give its link. Keep the source's own conditions, such as "unless a health professional recommends it".
+Never add a verdict of your own: no "bottom line", no summary or conclusion after the source, and never the words safe, unsafe, OK, fine or dangerous unless the source itself uses them. Never answer yes or no. No colour or safety rating.
 Give the result page from the tool result as a Markdown link, [Open the full result](address), so the visitor can read it in full and send it to their pharmacist.
 Write every source as a Markdown link with its name, such as [NIH LactMed](address). Never show a bare address or put an address in angle brackets.
 End with: Please confirm with your pharmacist or doctor.
