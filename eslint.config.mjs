@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The open agentic web runtime, copied unchanged from cognizant-ai-labs/agentic-web. Not our code.
+    "public/runtime/**",
   ]),
 ]);
 

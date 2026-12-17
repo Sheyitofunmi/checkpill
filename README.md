@@ -34,3 +34,26 @@ Built on Seyi's Next.js starter. See `DEPLOY.md` to put it on Vercel.
 ## Licence
 
 Code: MIT (`LICENSE`). Dataset in `data/`: CC BY 4.0 (`data/LICENSE.md`).
+
+## Ask CheckPill (Open Agentic Web)
+
+CheckPill is also an open agentic website. The "Ask CheckPill" section runs a small agent network in the visitor's browser, with the AI provider and key the visitor picks. CheckPill pays for no AI calls and stores no messages.
+
+- `public/checkpill.hocon`: the agent network (CheckPill assistant + safety notes reader). Source of truth.
+- `public/checkpill.network.json`, `agent-manifest.json`, `links.json`, `agent-mcp.json`, `.well-known/`, `bridge/agent-manifest.json`, `bridge/action-bridge.html`: built from the HOCON and manifest. Do not edit by hand.
+- `public/checkpill-reads.js`: the three read-only actions (find a medicine, read safety notes, read pack details). They call `app/api/agent/[action]`, which uses `lib/checkpill/site-actions.ts`.
+- `public/site-actions.js` and `public/bridge/bridge-actions.js`: share those reads with this page and with other agent sites.
+- `public/site.js` and `components/checkpill/ask.tsx`: mount the assistant.
+- `public/runtime/`: the browser runtime, copied unchanged from [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache-2.0).
+
+Rebuild the network after editing the HOCON or manifest, from a clone of that repo:
+
+```bash
+node <agentic-web>/skills/agentify-website/scripts/build_network.mjs public/checkpill.hocon --manifest public/agent-manifest.json
+```
+
+Check it with the challenge's conformance check:
+
+```bash
+node <agentic-web>/conformance/check_site.mjs https://checkpill.vercel.app/
+```

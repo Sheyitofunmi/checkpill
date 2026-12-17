@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "checkpill",
+      "front_man": "checkpill_assistant",
+      "aliases": [
+        "checkpill",
+        "checkpill_assistant"
+      ],
+      "url": "checkpill"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
