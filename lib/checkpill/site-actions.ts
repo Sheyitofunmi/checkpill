@@ -1,5 +1,6 @@
 import { findEntryId, getEntry, isStageId, stageIds, stageLabel, type StageId } from "@/lib/checkpill/data";
 import { en } from "@/lib/i18n/en";
+import { siteConfig } from "@/lib/site";
 
 /*
   The reads that CheckPill's assistant, and other agent sites, may call.
@@ -12,9 +13,9 @@ type Refusal = { ok: false; reason: string };
 const notInCheckPill =
   "That one is not in CheckPill yet. This early version knows only the medicines in its open dataset. Ask your pharmacist or doctor about it.";
 
-/** The address of the result page for one medicine and stage, as the checker opens it. */
+/** The full address of the result page for one medicine and stage, so other agent sites can link to it too. */
 export function resultPath(id: string, stage: StageId): string {
-  return `/check/${id}?stage=${stage}`;
+  return `${siteConfig.url}/check/${id}?stage=${stage}`;
 }
 
 /** Finds the medicine a person typed: a Nigerian brand first, then an ingredient name. */
