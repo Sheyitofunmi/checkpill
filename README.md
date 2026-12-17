@@ -30,3 +30,7 @@ pnpm dev
 - `app/globals.css`: theme tokens and motion.
 
 Built on Seyi's Next.js starter. See `DEPLOY.md` to put it on Vercel.
+
+## Licence
+
+Code: MIT (`LICENSE`). Dataset in `data/`: CC BY 4.0 (`data/LICENSE.md`).
