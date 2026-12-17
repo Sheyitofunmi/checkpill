@@ -18,10 +18,10 @@ export const en = {
   },
   search: {
     label: "Medicine, supplement or skincare",
-    placeholder: "e.g. ibuprofen",
+    placeholder: "e.g. Nurofen or ibuprofen",
     submit: "Check",
     scan: "Snap the pack · coming soon",
-    notFound: "That one is not in CheckPill yet. This early version knows five items. Try one below.",
+    notFound: "That one is not in CheckPill yet. This early version knows a few items. Try one below.",
   },
   examples: { title: "Try one" },
   disclaimer:
@@ -29,7 +29,13 @@ export const en = {
   result: {
     back: "New check",
     inside: "What is inside",
-    ingredientCount: "1 of 1 active ingredient",
+    activeIngredient: "Active ingredient",
+    packTitle: "Printed on the pack",
+    strength: "Strength",
+    form: "Form",
+    maker: "Maker",
+    regNumber: "NAFDAC number on pack",
+    regNote: "Copied from the pack. CheckPill has not checked this number against the NAFDAC register.",
     reviewTag: "Awaiting clinical review",
     reviewTitle: "No safety band yet. Ask your pharmacist.",
     reviewBody: "A clinician has not signed off this entry. The official source text is below.",

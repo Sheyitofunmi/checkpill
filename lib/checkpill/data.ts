@@ -43,13 +43,16 @@ const ingredientSchema = z.object({
 
 /** A branded product sold in one country, mapped to the ingredients it contains. */
 const productSchema = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
   brand: z.string().min(1),
   country: z.string().length(2),
   ingredient_ids: z.array(z.string()).min(1),
   strength: z.string().optional(),
   manufacturer: z.string().optional(),
   form: z.string().optional(),
+  /** As printed on the pack. Not checked against the NAFDAC register. */
   registration_number: z.string().optional(),
+  recorded_from: z.string().optional(),
 });
 
 const datasetSchema = z.object({
@@ -62,28 +65,58 @@ const datasetSchema = z.object({
 const parsed = datasetSchema.parse(dataset);
 
 export type Item = z.infer<typeof ingredientSchema>;
+export type Product = z.infer<typeof productSchema>;
 
-export const items: Item[] = parsed.ingredients;
+const items: Item[] = parsed.ingredients;
+const products: Product[] = parsed.products;
 
-/** Short line for the example cards on the home page, with the stage each one opens on. */
+/** What a result page shows: one ingredient, or a branded product with every ingredient in it. */
+export type Entry = { id: string; title: string; kind: string; ingredients: Item[]; product?: Product };
+
+function getItem(id: string): Item | undefined {
+  return items.find((item) => item.id === id);
+}
+
+export function getEntry(id: string): Entry | undefined {
+  const product = products.find((entry) => entry.id === id);
+  if (product) {
+    const ingredients = product.ingredient_ids.flatMap((ingredientId) => getItem(ingredientId) ?? []);
+    const first = ingredients[0];
+    if (!first) return undefined;
+    return { id: product.id, title: product.brand, kind: first.kind, ingredients, product };
+  }
+  const item = getItem(id);
+  return item ? { id: item.id, title: item.name, kind: item.kind, ingredients: [item] } : undefined;
+}
+
+/** Cards on the home page, with the stage each one opens on. */
 export const examples: { id: string; text: string; stage: StageId }[] = [
   { id: "ibuprofen", text: "Ibuprofen in trimester 3", stage: "trimester_3" },
+  { id: "moko-mist-pot-cit", text: "Moko Mist. Pot. Cit.", stage: "trimester_2" },
   { id: "paracetamol", text: "Paracetamol while breastfeeding", stage: "breastfeeding" },
-  { id: "amoxicillin", text: "Amoxicillin while breastfeeding", stage: "breastfeeding" },
+  { id: "ciprofaith-500", text: "Ciprofaith 500", stage: "breastfeeding" },
   { id: "folic-acid", text: "Folic acid in trimester 1", stage: "trimester_1" },
   { id: "retinol", text: "A retinol face cream", stage: "trimester_1" },
 ];
 
-export function findItem(query: string): Item | undefined {
-  const text = query.trim().toLowerCase();
-  if (!text) return undefined;
-  const product = parsed.products.find((entry) => text.includes(entry.brand.toLowerCase()));
-  if (product) return getItem(product.ingredient_ids[0] ?? "");
-  return items.find(
-    (item) => item.id === text || item.aliases.some((alias) => alias === text || text.includes(alias)),
-  );
-}
+/** Names offered as suggestions in the search box. */
+export const searchNames: string[] = [...products.map((entry) => entry.brand), ...items.map((item) => item.name)];
 
-export function getItem(id: string): Item | undefined {
-  return items.find((item) => item.id === id);
+const simplify = (value: string) =>
+  value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+
+/** Finds the page for what someone typed: a brand first, then an ingredient name or alias. */
+export function findEntryId(query: string): string | undefined {
+  const text = simplify(query);
+  if (!text) return undefined;
+  const product = products.find((entry) => {
+    const brand = simplify(entry.brand);
+    return text.includes(brand) || (text.length >= 4 && brand.startsWith(text));
+  });
+  if (product) return product.id;
+  return items.find((item) => item.id === text || item.aliases.some((alias) => alias === text || text.includes(alias)))
+    ?.id;
 }

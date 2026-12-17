@@ -2,7 +2,7 @@
 
 `checkpill-dataset.json` is the data behind CheckPill. It maps medicines, supplements and skincare ingredients to what named public health sources say about them at each stage: adult, child, breastfeeding, and each trimester of pregnancy. It will also map Nigerian brand names to those ingredients.
 
-Status today: an early demo set of five ingredients. **No entry has been clinically reviewed yet**, and the brand list is empty.
+Status today: an early demo set of nine ingredients and four Nigerian products. **No entry has been clinically reviewed yet.** Brand details are copied from pack photos and have not been checked against the NAFDAC register.
 
 ## Shape
 
@@ -11,8 +11,8 @@ Status today: an early demo set of five ingredients. **No entry has been clinica
   - `clinician_reviewed`, `reviewed_by`, `reviewed_at`
   - `notes`: one optional entry per stage, each with a plain-language `summary` and the `source` (`label` and `url`) it came from
 - `products[]`: a branded product in one country
-  - `brand`, `country` (two-letter code, for example `NG`), `ingredient_ids`
-  - optional `strength`, `manufacturer`, `form`, `registration_number`
+  - `id`, `brand`, `country` (two-letter code, for example `NG`), `ingredient_ids`
+  - optional `strength`, `manufacturer`, `form`, `registration_number` (as printed on the pack), `recorded_from`
 
 The app checks the file against this shape on every build (`lib/checkpill/data.ts`), so a broken edit cannot go live.
 

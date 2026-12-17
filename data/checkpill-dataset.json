@@ -1,8 +1,8 @@
 {
   "dataset": "CheckPill open medicine dataset",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "updated": "2026-12-17",
-  "status": "Early demo set. No entry has been clinically reviewed yet.",
+  "status": "Early demo set. No entry has been clinically reviewed yet. Brand details are copied from pack photos and have not been checked against the NAFDAC register.",
   "stages": [
     "adult",
     "child",
@@ -130,7 +130,110 @@
       "reviewed_by": null,
       "reviewed_at": null,
       "notes": {}
+    },
+    {
+      "id": "ciprofloxacin",
+      "name": "Ciprofloxacin",
+      "aliases": [
+        "ciprofloxacin",
+        "cipro"
+      ],
+      "kind": "Antibiotic · fluoroquinolone",
+      "clinician_reviewed": false,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": {}
+    },
+    {
+      "id": "ketoconazole",
+      "name": "Ketoconazole",
+      "aliases": [
+        "ketoconazole"
+      ],
+      "kind": "Antifungal",
+      "clinician_reviewed": false,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": {}
+    },
+    {
+      "id": "potassium-citrate",
+      "name": "Potassium citrate",
+      "aliases": [
+        "potassium citrate",
+        "pot cit"
+      ],
+      "kind": "Bladder medicine · makes urine less acidic",
+      "clinician_reviewed": false,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": {}
+    },
+    {
+      "id": "citric-acid",
+      "name": "Citric acid",
+      "aliases": [
+        "citric acid"
+      ],
+      "kind": "Mixture ingredient",
+      "clinician_reviewed": false,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "notes": {}
     }
   ],
-  "products": []
+  "products": [
+    {
+      "id": "ciprofaith-500",
+      "brand": "Ciprofaith 500",
+      "country": "NG",
+      "ingredient_ids": [
+        "ciprofloxacin"
+      ],
+      "strength": "Ciprofloxacin 500 mg per tablet",
+      "form": "Film coated tablets",
+      "manufacturer": "McW Healthcare Pvt. Ltd., India. Marketed by Dannyfaith Pharmacy Ltd., Lagos",
+      "registration_number": "B4-7384",
+      "recorded_from": "Pack photographed in Lagos, 17 Dec 2026"
+    },
+    {
+      "id": "ketoral-200",
+      "brand": "Ketoral-200",
+      "country": "NG",
+      "ingredient_ids": [
+        "ketoconazole"
+      ],
+      "strength": "Ketoconazole 200 mg per tablet",
+      "form": "Tablets",
+      "manufacturer": "Laborate Pharmaceuticals India Ltd. for Embassy Pharmaceutical & Chemicals Ltd., Lagos",
+      "registration_number": "04-9538",
+      "recorded_from": "Pack photographed in Lagos, 17 Dec 2026"
+    },
+    {
+      "id": "nurofen-400",
+      "brand": "Nurofen 400",
+      "country": "NG",
+      "ingredient_ids": [
+        "ibuprofen"
+      ],
+      "strength": "Ibuprofen 400 mg per tablet",
+      "form": "Tablets",
+      "registration_number": "B4-0748",
+      "recorded_from": "Pack photographed in Lagos, 17 Dec 2026"
+    },
+    {
+      "id": "moko-mist-pot-cit",
+      "brand": "Moko Mist. Pot. Cit.",
+      "country": "NG",
+      "ingredient_ids": [
+        "potassium-citrate",
+        "citric-acid"
+      ],
+      "strength": "Potassium citrate 3 g and citric acid 0.5 g in each 10 ml",
+      "form": "Oral mixture, 200 ml",
+      "manufacturer": "New Healthway Co. Limited, Lagos",
+      "registration_number": "04-4711",
+      "recorded_from": "Pack photographed in Lagos, 17 Dec 2026"
+    }
+  ]
 }

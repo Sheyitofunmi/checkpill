@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { en } from "@/lib/i18n/en";
-import { examples, findItem, getItem, items, stageIds, type StageId } from "@/lib/checkpill/data";
+import { examples, findEntryId, getEntry, searchNames, stageIds, type StageId } from "@/lib/checkpill/data";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
@@ -24,12 +24,12 @@ export function Checker() {
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const item = findItem(query);
-    if (!item) {
+    const id = findEntryId(query);
+    if (!id) {
       setMissing(true);
       return;
     }
-    router.push(`/check/${item.id}?stage=${stage}`);
+    router.push(`/check/${id}?stage=${stage}`);
   }
 
   return (
@@ -79,8 +79,8 @@ export function Checker() {
             className="h-12 min-w-0 flex-1 bg-transparent px-3 text-lg font-medium outline-none placeholder:text-muted-foreground"
           />
           <datalist id="medicine-list">
-            {items.map((item) => (
-              <option key={item.id} value={item.name} />
+            {searchNames.map((name) => (
+              <option key={name} value={name} />
             ))}
           </datalist>
           <button
@@ -112,7 +112,7 @@ export function Checker() {
                 className={`flex h-32 flex-col justify-between rounded-2xl p-3.5 transition-transform hover:-translate-y-0.5 ${exampleStyles[index % exampleStyles.length]} ${focusRing}`}
               >
                 <span className="text-xs font-semibold tracking-wide uppercase">
-                  {getItem(example.id)?.kind.split(" · ")[0]}
+                  {getEntry(example.id)?.kind.split(" · ")[0]}
                 </span>
                 <span className="font-heading text-lg leading-tight font-extrabold">{example.text}</span>
               </Link>
