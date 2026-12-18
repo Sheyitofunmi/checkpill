@@ -57,3 +57,23 @@ Check it with the challenge's conformance check:
 ```bash
 node <agentic-web>/conformance/check_site.mjs https://checkpill.vercel.app/
 ```
+
+## CheckPill phone line (Twilio Voice AI)
+
+Call CheckPill and ask in your own words, for example "I'm seven months pregnant, can I take paracetamol?". It answers with what the official source says, the source's name and the review status, using the same three reads and the same rules as Ask CheckPill. It doesn't give doses or diagnose. Nothing from a call is stored.
+
+How it works:
+
+- `app/api/voice/incoming/route.ts`: Twilio calls this when someone dials the number. It checks the Twilio signature and answers with TwiML that connects the call to ConversationRelay.
+- `app/api/voice/relay/route.ts`: the WebSocket ConversationRelay opens for each call (via `upgradeWebSocket` from `@vercel/functions`). Each thing the caller says goes to `VoiceConversation`, and the reply is spoken back.
+- `lib/checkpill/voice/assistant.ts`: the phone assistant. It calls Groq with CheckPill's own key and three tools that run `lib/checkpill/site-actions.ts` directly.
+- `lib/checkpill/voice/twilio-signature.ts`: Twilio request signature check, with Node's crypto.
+
+Set up:
+
+1. In Vercel, add `TWILIO_AUTH_TOKEN` and `GROQ_API_KEY` (server-only) and redeploy.
+2. In the Twilio Console, buy a voice number and set "A call comes in" to Webhook, HTTP POST, `https://<your-site>/api/voice/incoming`.
+3. Accept Twilio's Predictive and Generative AI/ML Features Addendum, which ConversationRelay needs.
+4. Call the number.
+
+Licence: MIT (see `LICENSE`).
