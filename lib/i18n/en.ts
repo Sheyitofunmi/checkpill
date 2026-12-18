@@ -24,14 +24,6 @@ export const en = {
     notFound: "That one is not in CheckPill yet. This early version knows a few items. Try one below.",
   },
   examples: { title: "Try one" },
-  ask: {
-    title: "Ask CheckPill",
-    body: "Ask in your own words. Answers come only from CheckPill's sourced notes, with the source.",
-    privacy:
-      "Your messages, and the CheckPill notes the assistant reads, go to the AI provider you pick in the settings below, using your own key. CheckPill does not store them.",
-    loading: "Connecting the assistant… If this message stays, the assistant could not load. You can still use the checker above.",
-    failed: "The assistant could not load. You can still use the checker above.",
-  },
   disclaimer:
     "For education. CheckPill does not diagnose or give doses. Always confirm with your pharmacist or doctor.",
   result: {

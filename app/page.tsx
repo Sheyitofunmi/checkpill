@@ -1,4 +1,3 @@
-import { Ask } from "@/components/checkpill/ask";
 import { Capsule } from "@/components/checkpill/capsule";
 import { Checker } from "@/components/checkpill/checker";
 import { Logo } from "@/components/checkpill/logo";
@@ -22,7 +21,6 @@ export default function HomePage() {
       </header>
       <div className="flex flex-1 flex-col gap-6 px-gutter pt-6 pb-6">
         <Checker />
-        <Ask />
         <p className="mt-auto text-xs text-muted-foreground">{en.disclaimer}</p>
       </div>
     </div>
