@@ -40,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# notes for coding assistants stay out of the open repo
+CLAUDE.md
+AGENTS.md
