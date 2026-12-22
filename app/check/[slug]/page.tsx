@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Clarity } from "@/components/checkpill/clarity";
 import { en } from "@/lib/i18n/en";
-import { getEntry, isStageId, stageIds, stageLabel, type StageId } from "@/lib/checkpill/data";
+import { getEntry, isReviewed, isStageId, stageIds, stageLabel, type StageId } from "@/lib/checkpill/data";
 import { createMetadata } from "@/lib/metadata";
 
 const focusRing = "focus-visible:outline-2 focus-visible:outline-offset-2";
@@ -16,8 +16,9 @@ function readStage(value: string | string[] | undefined): StageId {
 export async function generateMetadata({ params }: PageProps<"/check/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const entry = getEntry(slug);
-  if (!entry) return { title: "Not found" };
-  return createMetadata({ title: entry.title, path: `/check/${entry.id}` });
+  if (!entry) return { title: "Not found", robots: { index: false, follow: false } };
+  // Search engines list a result only after the clinical advisor has signed it off.
+  return createMetadata({ title: entry.title, path: `/check/${entry.id}`, noIndex: !isReviewed(entry) });
 }
 
 export default async function CheckPage({ params, searchParams }: PageProps<"/check/[slug]">) {

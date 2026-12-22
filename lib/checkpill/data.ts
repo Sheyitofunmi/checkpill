@@ -89,6 +89,19 @@ export function getEntry(id: string): Entry | undefined {
   return item ? { id: item.id, title: item.name, kind: item.kind, ingredients: [item] } : undefined;
 }
 
+/** True once the clinical advisor has signed off every ingredient in the entry. */
+export function isReviewed(entry: Entry): boolean {
+  return entry.ingredients.every((ingredient) => ingredient.clinician_reviewed);
+}
+
+/** Result pages search engines may list: only entries the advisor has signed off. */
+export function reviewedEntryIds(): string[] {
+  return [...products.map((product) => product.id), ...items.map((item) => item.id)].filter((id) => {
+    const entry = getEntry(id);
+    return entry !== undefined && isReviewed(entry);
+  });
+}
+
 /** Cards on the home page, with the stage each one opens on. */
 export const examples: { id: string; text: string; stage: StageId }[] = [
   { id: "ibuprofen", text: "Ibuprofen in trimester 3", stage: "trimester_3" },
